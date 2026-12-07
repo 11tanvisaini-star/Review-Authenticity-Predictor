@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-import plotly.figure_factory as ff
 from src.utils import load_metrics
 
 st.set_page_config(page_title="Model Performance", page_icon="⚙️", layout="wide")
@@ -78,12 +77,19 @@ else:
                 x = ['Pred: Genuine', 'Pred: Fake']
                 y = ['True: Genuine', 'True: Fake']
                 
-                fig_cm = ff.create_annotated_heatmap(
-                    z, x=x, y=y, colorscale='Blues', showscale=True
+                fig_cm = px.imshow(
+                    z,
+                    x=x,
+                    y=y,
+                    text_auto=True,
+                    color_continuous_scale='Blues',
+                    aspect='auto',
                 )
                 fig_cm.update_layout(
                     plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC',
-                    margin=dict(t=10, l=10, b=10, r=10)
+                    margin=dict(t=10, l=10, b=10, r=10),
+                    xaxis_title="",
+                    yaxis_title="",
                 )
                 st.plotly_chart(fig_cm, width='stretch')
                 
