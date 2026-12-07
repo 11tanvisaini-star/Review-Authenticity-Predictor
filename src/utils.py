@@ -14,6 +14,13 @@ def load_predictor():
     model_path = os.path.join(MODELS_DIR, 'fake_review_model.pkl')
     vectorizer_path = os.path.join(MODELS_DIR, 'tfidf_vectorizer.pkl')
     if os.path.exists(model_path) and os.path.exists(vectorizer_path):
+        try:
+            return ReviewPredictor(model_dir=MODELS_DIR)
+        except Exception:
+            pass
+    if os.path.exists(DATA_PATH):
+        from src.train import main as train_models
+        train_models()
         return ReviewPredictor(model_dir=MODELS_DIR)
     return None
 

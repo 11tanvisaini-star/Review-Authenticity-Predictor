@@ -5,9 +5,9 @@ env/
 .env
 .ipynb_checkpoints/
 
-# Models and large files
-models/*.pkl
-data/*.csv
+# Keep models/*.pkl and data/*.csv tracked for Streamlit Cloud deployment
+# models/*.pkl
+# data/*.csv
 
 # Streamlit config (if any sensitive)
 .streamlit/credentials.toml
