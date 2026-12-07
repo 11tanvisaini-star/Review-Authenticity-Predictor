@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+.ipynb_checkpoints/
+
+# Models and large files
+models/*.pkl
+data/*.csv
+
+# Streamlit config (if any sensitive)
+.streamlit/credentials.toml
