@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import pandas as pd
 import joblib
@@ -9,11 +10,19 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
-from preprocessing import clean_text
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from src.preprocessing import clean_text
 
 def main():
+    data_path = os.path.join(BASE_DIR, 'data', 'reviews.csv')
+    models_dir = os.path.join(BASE_DIR, 'models')
+
     print("Loading data...")
-    df = pd.read_csv('../data/reviews.csv')
+    df = pd.read_csv(data_path)
     df = df.dropna(subset=['text_', 'label'])
     
     print("Preprocessing texts...")
@@ -69,11 +78,11 @@ def main():
             
     print(f"Best model selected: {best_model_name} with F1: {best_f1:.4f}")
     
-    os.makedirs('../models', exist_ok=True)
-    joblib.dump(vectorizer, '../models/tfidf_vectorizer.pkl')
-    joblib.dump(best_model, '../models/fake_review_model.pkl')
+    os.makedirs(models_dir, exist_ok=True)
+    joblib.dump(vectorizer, os.path.join(models_dir, 'tfidf_vectorizer.pkl'))
+    joblib.dump(best_model, os.path.join(models_dir, 'fake_review_model.pkl'))
     
-    with open('../models/metrics.json', 'w') as f:
+    with open(os.path.join(models_dir, 'metrics.json'), 'w') as f:
         json.dump({'results': results, 'best_model': best_model_name}, f, indent=4)
         
     print("Training complete.")

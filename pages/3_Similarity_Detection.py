@@ -32,6 +32,7 @@ if st.button("Calculate Similarity", type="primary"):
             st.markdown("### Similarity Result")
             
             # Progress bar visual representation
+            clamped_pct = min(100.0, max(0.0, sim_pct))
             color = "#F87171" if sim_pct > 80 else "#FBBF24" if sim_pct > 50 else "#34D399"
             
             st.markdown(f"""
@@ -41,7 +42,7 @@ if st.button("Calculate Similarity", type="primary"):
                     <span style="font-weight: bold; color: {color};">{sim_pct:.2f}%</span>
                 </div>
                 <div style="width: 100%; background-color: #334155; border-radius: 4px; height: 12px;">
-                    <div style="width: {sim_pct}%; background-color: {color}; height: 12px; border-radius: 4px;"></div>
+                    <div style="width: {clamped_pct:.2f}%; background-color: {color}; height: 12px; border-radius: 4px;"></div>
                 </div>
             </div>
             """, unsafe_allow_html=True)

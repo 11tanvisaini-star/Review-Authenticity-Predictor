@@ -1,10 +1,16 @@
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 import nltk
 
-try:
-    nltk.data.find('sentiment/vader_lexicon')
-except LookupError:
-    nltk.download('vader_lexicon')
+def _ensure_vader():
+    for candidate in ('sentiment/vader_lexicon', 'sentiment/vader_lexicon.zip'):
+        try:
+            nltk.data.find(candidate)
+            return
+        except LookupError:
+            continue
+    nltk.download('vader_lexicon', quiet=True)
+
+_ensure_vader()
 
 class SentimentAnalyzer:
     def __init__(self):

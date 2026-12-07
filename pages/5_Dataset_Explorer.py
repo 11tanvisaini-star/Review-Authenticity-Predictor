@@ -27,7 +27,7 @@ else:
     
     with tab1:
         st.markdown("### Data Snapshot")
-        st.dataframe(df.head(100), use_container_width=True)
+        st.dataframe(df.head(100), width='stretch')
         st.caption("Showing the first 100 rows for performance reasons.")
         
     with tab2:
@@ -49,7 +49,7 @@ else:
                 color_discrete_sequence=['#38BDF8', '#F87171']
             )
             fig1.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig1, width='stretch')
             
         with c2:
             fig2 = px.histogram(
@@ -59,7 +59,7 @@ else:
                 color_discrete_sequence=['#38BDF8', '#F87171']
             )
             fig2.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width='stretch')
             
     with tab3:
         st.markdown("### Categorical Breakdown")
@@ -73,7 +73,7 @@ else:
                 color_continuous_scale='Blues'
             )
             fig3.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig3, use_container_width=True)
+            st.plotly_chart(fig3, width='stretch')
             
         if 'rating' in df.columns:
             fig4 = px.pie(
@@ -83,4 +83,4 @@ else:
                 color_discrete_sequence=px.colors.sequential.Blues_r
             )
             fig4.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig4, use_container_width=True)
+            st.plotly_chart(fig4, width='stretch')

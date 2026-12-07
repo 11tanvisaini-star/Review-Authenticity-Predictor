@@ -73,7 +73,7 @@ else:
                 color_discrete_map={'Genuine': '#34D399', 'Fake': '#F87171', 'Unknown': '#94A3B8'}
             )
             fig1.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig1, width='stretch')
             
         with col2:
             fig2 = px.pie(
@@ -84,7 +84,7 @@ else:
                 color_discrete_map={'Positive': '#38BDF8', 'Negative': '#F87171', 'Neutral': '#94A3B8'}
             )
             fig2.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC')
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width='stretch')
             
         st.markdown("#### Detailed Results Table")
         st.dataframe(results_df.head(100)) # Show first 100 to prevent browser lag

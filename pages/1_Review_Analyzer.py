@@ -12,6 +12,9 @@ predictor = load_predictor()
 if predictor is None:
     st.error("ML Model not loaded. Please ensure training is complete.")
 else:
+    def set_example_text(example_text):
+        st.session_state.review_input = example_text
+
     # Top section: Input
     col1, col2 = st.columns([2, 1])
     
@@ -24,17 +27,21 @@ else:
         )
         
         c1, c2, c3 = st.columns([1, 1, 2])
-        analyze_btn = c1.button("Analyze Review", type="primary", use_container_width=True)
+        analyze_btn = c1.button("Analyze Review", type="primary", width='stretch')
         
     with col2:
         st.markdown("#### Try an Example")
         st.info("Select an example to quickly test the system.")
-        if st.button("Example: Genuine (Positive)"):
-            st.session_state.review_input = "I recently purchased this blender and I'm very happy. It works perfectly for my morning smoothies. The build quality is decent for the price."
-            st.rerun()
-        if st.button("Example: Suspicious (Overly promotional)"):
-            st.session_state.review_input = "Wow!!! This is absolutely the most amazing life changing product ever created in the history of the universe! You MUST buy it right now, it cured all my problems instantly! 100% perfect!"
-            st.rerun()
+        st.button(
+            "Example: Genuine (Positive)",
+            on_click=set_example_text,
+            args=("I recently purchased this blender and I'm very happy. It works perfectly for my morning smoothies. The build quality is decent for the price.",),
+        )
+        st.button(
+            "Example: Suspicious (Overly promotional)",
+            on_click=set_example_text,
+            args=("Wow!!! This is absolutely the most amazing life changing product ever created in the history of the universe! You MUST buy it right now, it cured all my problems instantly! 100% perfect!",),
+        )
 
     # Bottom section: Results
     if analyze_btn and user_input.strip():

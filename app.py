@@ -101,7 +101,7 @@ if df is not None and metrics is not None:
             paper_bgcolor='rgba(0,0,0,0)',
             font_color='#F8FAFC'
         )
-        st.plotly_chart(fig1, use_container_width=True)
+        st.plotly_chart(fig1, width='stretch')
         
     with c2:
         # Model Comparison Chart
@@ -125,7 +125,7 @@ if df is not None and metrics is not None:
         # Update y-axis to focus on upper range for better visibility if scores are high
         min_score = min(f1_scores)
         fig2.update_yaxes(range=[max(0, min_score - 5), 100])
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width='stretch')
 
     st.markdown("---")
     st.markdown("""

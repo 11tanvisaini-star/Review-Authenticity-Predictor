@@ -50,7 +50,7 @@ else:
     
     min_score = df_melted['Score (%)'].min()
     fig.update_yaxes(range=[max(0, min_score - 10), 100])
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
     
     st.markdown("---")
     st.markdown("### Detailed Metrics by Model")
@@ -85,7 +85,7 @@ else:
                     plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)', font_color='#F8FAFC',
                     margin=dict(t=10, l=10, b=10, r=10)
                 )
-                st.plotly_chart(fig_cm, use_container_width=True)
+                st.plotly_chart(fig_cm, width='stretch')
                 
             with row2:
                 if 'Classification Report' in data:
@@ -97,6 +97,6 @@ else:
                         if col in cr_df.columns:
                             cr_df[col] = (cr_df[col] * 100).round(2).astype(str) + '%'
                             
-                    st.dataframe(cr_df, use_container_width=True)
+                    st.dataframe(cr_df, width='stretch')
                 else:
                     st.info("Classification report not generated for this model run.")

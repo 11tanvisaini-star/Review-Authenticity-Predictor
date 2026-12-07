@@ -3,16 +3,21 @@ import string
 import nltk
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
-from nltk.stem import WordNetLemmatizer
 
-try:
-    nltk.data.find('corpora/stopwords')
-except LookupError:
-    nltk.download('stopwords')
-try:
-    nltk.data.find('tokenizers/punkt')
-except LookupError:
-    nltk.download('punkt')
+def _ensure_nltk_resource(resource_path, package_name):
+    for candidate in (resource_path, f"{resource_path}.zip"):
+        try:
+            nltk.data.find(candidate)
+            return
+        except LookupError:
+            continue
+    nltk.download(package_name, quiet=True)
+
+_ensure_nltk_resource('corpora/stopwords', 'stopwords')
+_ensure_nltk_resource('tokenizers/punkt', 'punkt')
+_ensure_nltk_resource('tokenizers/punkt_tab', 'punkt_tab')
+
+_STOP_WORDS = set(stopwords.words('english'))
 
 def clean_text(text):
     """
@@ -43,7 +48,6 @@ def clean_text(text):
     
     # 6. Tokenize & remove stopwords
     tokens = word_tokenize(text)
-    stop_words = set(stopwords.words('english'))
-    tokens = [word for word in tokens if word not in stop_words]
+    tokens = [word for word in tokens if word not in _STOP_WORDS]
     
     return ' '.join(tokens)
